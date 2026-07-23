@@ -265,3 +265,106 @@
   font-family: var(--font-heading-family);
   text-transform: uppercase;
 }
+
+/* ============================================
+   Product page (Dawn) brand touches
+   ============================================ */
+.product__title,
+.product__title h1,
+.product__title h2 {
+  font-family: var(--font-heading-family);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--pk-dark);
+}
+
+.product .price,
+.product .price .price-item {
+  font-family: var(--font-heading-family);
+  font-weight: 600;
+}
+
+.product .price__sale .price-item--regular {
+  color: #999;
+}
+
+/* Add-to-cart button already uses brand yellow via scheme.
+   Make it pop with Oswald + pill radius. */
+.product-form__submit,
+.shopify-payment-button__button--unbranded {
+  font-family: var(--font-heading-family);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 40px !important;
+}
+
+/* Variant pills / swatches accent */
+.product-form__input .select__select:focus,
+.product-form__input input[type="radio"]:checked + label {
+  border-color: var(--pk-yellow);
+}
+
+/* Quantity selector accent */
+.quantity:after {
+  box-shadow: 0 0 0 var(--inputs-border-width, 0.1rem) rgba(0, 0, 0, 0.15);
+}
+.quantity__button:hover { color: #b58f00; }
+
+/* Product rating stars */
+.rating-star { --color-rating: #f6b504; }
+
+/* Trust row you can add via a rich-text/custom-liquid block */
+.pk-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+.pk-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.4rem;
+  color: #555;
+}
+
+/* ============================================
+   Collection page (Dawn) brand touches
+   ============================================ */
+.collection-hero__title,
+.collection .title,
+.title-wrapper .title {
+  font-family: var(--font-heading-family);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--pk-dark);
+}
+
+/* Active facet chips + sort in brand yellow */
+.active-facets__button-inner,
+.facets__summary:hover .facets__display {
+  border-color: var(--pk-yellow);
+}
+
+.facet-checkbox input[type="checkbox"]:checked ~ .facet-checkbox__text-label {
+  color: var(--pk-dark);
+}
+
+/* Collection product grid card hover already handled by .card-wrapper.
+   On-sale badge already yellow via .card__badge override. */
+
+/* Breadcrumb accent */
+.breadcrumb a:hover { color: #b58f00; }
+
+/* Pagination in brand style */
+.pagination__item--current {
+  color: #000;
+}
+.pagination__item--current:after {
+  background: var(--pk-yellow);
+}
+.pagination__item:hover:after {
+  background: var(--pk-yellow);
+}
