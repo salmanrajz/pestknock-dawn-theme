@@ -1,0 +1,38 @@
+<section class="pk-section color-{{ section.settings.color_scheme }}">
+  <div class="pk-container">
+    <div class="pk-features">
+      {%- for block in section.blocks -%}
+        <div class="pk-feature pk-reveal" {{ block.shopify_attributes }}>
+          <div class="pk-feature__icon">{{ block.settings.icon }}</div>
+          <h3 class="pk-feature__title">{{ block.settings.title }}</h3>
+          <p class="pk-feature__text">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PK Features",
+  "settings": [
+    { "type": "select", "id": "color_scheme", "label": "Color scheme", "options": [
+      { "value": "scheme-1", "label": "White" },
+      { "value": "scheme-2", "label": "Light grey" }
+    ], "default": "scheme-1" }
+  ],
+  "blocks": [
+    { "type": "feature", "name": "Feature", "settings": [
+      { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "\ud83c\udf3f" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Eco-Friendly" },
+      { "type": "textarea", "id": "text", "label": "Text", "default": "Safer for humans, pets, and the planet." }
+    ]}
+  ],
+  "presets": [{ "name": "PK Features", "blocks": [
+    { "type": "feature", "settings": { "icon": "\ud83c\udf3f", "title": "Eco-Friendly", "text": "Safer for humans, pets, and the planet." }},
+    { "type": "feature", "settings": { "icon": "\ud83c\udf0d", "title": "Globally Sourced", "text": "Imported from leading international manufacturers." }},
+    { "type": "feature", "settings": { "icon": "\ud83c\udfd9\ufe0f", "title": "Urban Focused", "text": "Tailored for homes, offices, kitchens & hotels." }},
+    { "type": "feature", "settings": { "icon": "\ud83d\udcda", "title": "Education & Support", "text": "We guide you for maximum effectiveness." }}
+  ]}]
+}
+{% endschema %}

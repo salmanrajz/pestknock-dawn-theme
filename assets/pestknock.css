@@ -1,0 +1,267 @@
+/* ============================================
+   PestKnock — custom styles on Dawn
+   Brand: yellow #f6df04 + black, Oswald/Roboto
+   ============================================ */
+
+:root {
+  --pk-yellow: #f6df04;
+  --pk-yellow-bright: #FEE431;
+  --pk-black: #000000;
+  --pk-dark: #00172f;
+}
+
+/* Headings use Oswald with uppercase punch */
+.pk-section-title,
+.pk-hero__title,
+.pk-feature__title,
+.pk-about__title {
+  font-family: var(--font-heading-family);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--pk-dark);
+}
+
+/* Sub-title pill */
+.pk-subtitle {
+  display: inline-block;
+  font-family: var(--font-heading-family);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #000;
+  background: var(--pk-yellow);
+  padding: 6px 18px;
+  border-radius: 30px;
+  margin-bottom: 14px;
+}
+
+/* ---- Hero banner ---- */
+.pk-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--pk-dark);
+  padding: 150px 0 130px;
+  text-align: center;
+}
+
+.pk-hero__inner {
+  position: relative;
+  z-index: 5;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.pk-hero__title {
+  color: #fff;
+  font-size: 6.4rem;
+  line-height: 1.08;
+  margin: 0 0 18px;
+}
+
+.pk-hero__text {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.9rem;
+  margin: 0 0 32px;
+}
+
+.pk-hero .pk-subtitle {
+  color: #000;
+}
+
+.pk-btn {
+  display: inline-block;
+  font-family: var(--font-heading-family);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  font-size: 1.5rem;
+  background: var(--pk-yellow);
+  color: #000;
+  padding: 16px 42px;
+  border-radius: 40px;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.pk-btn:hover {
+  background: var(--pk-yellow-bright);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(246, 223, 4, 0.35);
+  color: #000;
+}
+
+/* ---- Floating bug shapes ---- */
+.pk-bug {
+  position: absolute;
+  z-index: 2;
+  opacity: 0.5;
+  color: rgba(246, 223, 4, 0.35);
+  pointer-events: none;
+}
+
+.pk-bug--1 { top: 16%; left: 8%; animation: pkFloat 8s ease-in-out infinite, pkSpin 14s linear infinite; }
+.pk-bug--2 { top: 62%; right: 10%; animation: pkDrift 10s ease-in-out infinite, pkSpin 18s linear infinite reverse; }
+.pk-bug--3 { bottom: 18%; left: 16%; animation: pkFloat 12s ease-in-out infinite 2s, pkSpin 20s linear infinite; }
+.pk-bug--4 { top: 26%; right: 20%; animation: pkDrift 9s ease-in-out infinite 1s, pkSpin 12s linear infinite reverse; }
+
+@keyframes pkFloat {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  25% { transform: translateY(-22px) translateX(16px); }
+  50% { transform: translateY(-10px) translateX(-12px); }
+  75% { transform: translateY(-30px) translateX(6px); }
+}
+
+@keyframes pkDrift {
+  0%, 100% { transform: translateX(0) translateY(0) scale(1); }
+  33% { transform: translateX(-26px) translateY(-16px) scale(1.1); }
+  66% { transform: translateX(22px) translateY(12px) scale(0.95); }
+}
+
+@keyframes pkSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-bug { animation: none !important; }
+}
+
+/* ---- Section shell ---- */
+.pk-section { padding: 90px 0; }
+.pk-section--muted { background: #f7f7f7; }
+.pk-container { max-width: 120rem; margin: 0 auto; padding: 0 2rem; }
+.pk-text-center { text-align: center; }
+.pk-section-head { max-width: 640px; margin: 0 auto 50px; text-align: center; }
+.pk-section-title { font-size: 4rem; margin: 6px 0 0; }
+
+/* ---- Features grid ---- */
+.pk-features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.pk-feature {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pk-feature:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.pk-feature__icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--pk-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.pk-feature__title { font-size: 1.9rem; margin: 0 0 8px; }
+.pk-feature__text { font-size: 1.4rem; color: #777; margin: 0; }
+
+/* ---- About ---- */
+.pk-about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.pk-about__img img { width: 100%; border-radius: 16px; }
+.pk-about__title { font-size: 3.6rem; margin: 6px 0 16px; }
+.pk-about__text { color: #777; font-size: 1.6rem; margin: 0 0 14px; }
+.pk-about__block h4 { font-family: var(--font-heading-family); text-transform: uppercase; color: var(--pk-dark); font-size: 1.8rem; margin: 18px 0 6px; }
+.pk-list { list-style: none; margin: 18px 0 0; padding: 0; }
+.pk-list li { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 1.55rem; color: #333; }
+.pk-list li::before { content: "\2713"; color: #000; background: var(--pk-yellow); width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+
+/* ---- FAQ ---- */
+.pk-faq { max-width: 760px; margin: 0 auto; }
+.pk-faq__item { background: #fff; border: 1px solid #eee; border-radius: 12px; margin-bottom: 14px; overflow: hidden; }
+.pk-faq__q { width: 100%; text-align: left; background: none; border: none; padding: 20px 24px; font-family: var(--font-heading-family); font-size: 1.7rem; font-weight: 600; text-transform: uppercase; color: var(--pk-dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.pk-faq__item[open] .pk-faq__q { background: var(--pk-yellow); }
+.pk-faq__q::-webkit-details-marker { display: none; }
+.pk-faq__a { padding: 0 24px 20px; color: #777; font-size: 1.5rem; line-height: 1.7; }
+.pk-faq__icon { transition: transform 0.3s ease; }
+.pk-faq__item[open] .pk-faq__icon { transform: rotate(45deg); }
+
+/* ---- Contact CTA ---- */
+.pk-cta { background: var(--pk-dark); text-align: center; padding: 90px 0; }
+.pk-cta .pk-section-title { color: #fff; }
+.pk-cta__text { color: rgba(255,255,255,0.75); font-size: 1.7rem; max-width: 520px; margin: 12px auto 28px; }
+.pk-cta__btn { display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: #fff; padding: 16px 40px; border-radius: 40px; font-family: var(--font-heading-family); text-transform: uppercase; font-weight: 600; font-size: 1.5rem; text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.pk-cta__btn:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(37,211,102,0.35); color: #fff; }
+
+/* ---- Scroll reveal ---- */
+.pk-reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.pk-reveal.pk-in { opacity: 1; transform: translateY(0); }
+
+/* ---- Responsive ---- */
+@media screen and (max-width: 989px) {
+  .pk-features { grid-template-columns: repeat(2, 1fr); }
+  .pk-about { grid-template-columns: 1fr; gap: 32px; }
+  .pk-hero__title { font-size: 4.4rem; }
+  .pk-section-title { font-size: 3.2rem; }
+}
+
+@media screen and (max-width: 749px) {
+  .pk-hero { padding: 110px 0 90px; }
+  .pk-hero__title { font-size: 3.4rem; }
+  .pk-features { grid-template-columns: 1fr; }
+  .pk-bug { display: none; }
+}
+
+/* ---- Dawn header brand touches ---- */
+.header__heading-link .h2,
+.header__heading-logo { font-family: var(--font-heading-family); }
+
+.header__menu-item:hover span,
+.header__active-menu-item {
+  text-decoration-color: var(--pk-yellow);
+}
+
+.header__menu-item span { transition: color 0.2s ease; }
+.header__menu-item:hover span { color: #b58f00; }
+
+/* Cart bubble in brand yellow */
+.cart-count-bubble {
+  background: var(--pk-yellow) !important;
+  color: #000 !important;
+}
+
+/* ---- Product cards (Dawn) brand touches ---- */
+.card__heading a { font-family: var(--font-heading-family); }
+
+.price__container .price-item {
+  font-family: var(--font-heading-family);
+  font-weight: 600;
+}
+
+.price--on-sale .price-item--sale { color: #0b0b0b; }
+
+/* Sale badge in brand yellow */
+.card__badge .badge,
+.price .badge {
+  --color-badge-background: 246, 223, 4;
+  --color-badge-foreground: 0, 0, 0;
+  --color-badge-border: 246, 223, 4;
+}
+
+/* Card hover lift */
+.card-wrapper { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card-wrapper:hover { transform: translateY(-5px); }
+
+/* Featured collection heading uses Oswald uppercase */
+.collection .title,
+.section-header .title {
+  font-family: var(--font-heading-family);
+  text-transform: uppercase;
+}

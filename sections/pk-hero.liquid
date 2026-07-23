@@ -1,0 +1,43 @@
+<section class="pk-hero color-{{ section.settings.color_scheme }}">
+  {%- liquid
+    assign bug = '<svg viewBox="0 0 60 60" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><ellipse cx="30" cy="30" rx="12" ry="18"/><ellipse cx="30" cy="15" rx="6" ry="7"/><line x1="22" y1="24" x2="12" y2="18" stroke="currentColor" stroke-width="2"/><line x1="38" y1="24" x2="48" y2="18" stroke="currentColor" stroke-width="2"/><line x1="20" y1="32" x2="10" y2="32" stroke="currentColor" stroke-width="2"/><line x1="40" y1="32" x2="50" y2="32" stroke="currentColor" stroke-width="2"/><line x1="22" y1="40" x2="12" y2="46" stroke="currentColor" stroke-width="2"/><line x1="38" y1="40" x2="48" y2="46" stroke="currentColor" stroke-width="2"/></svg>'
+  -%}
+  <span class="pk-bug pk-bug--1" style="width:60px;height:60px;">{{ bug }}</span>
+  <span class="pk-bug pk-bug--2" style="width:44px;height:44px;">{{ bug }}</span>
+  <span class="pk-bug pk-bug--3" style="width:52px;height:52px;">{{ bug }}</span>
+  <span class="pk-bug pk-bug--4" style="width:36px;height:36px;">{{ bug }}</span>
+
+  <div class="pk-hero__inner">
+    {%- if section.settings.badge != blank -%}
+      <span class="pk-subtitle pk-reveal">{{ section.settings.badge }}</span>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h1 class="pk-hero__title pk-reveal">{{ section.settings.heading }}</h1>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <p class="pk-hero__text pk-reveal">{{ section.settings.text }}</p>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link | default: '#' }}" class="pk-btn pk-reveal">{{ section.settings.button_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PK Hero Banner",
+  "settings": [
+    { "type": "select", "id": "color_scheme", "label": "Color scheme", "options": [
+      { "value": "scheme-3", "label": "Dark navy" },
+      { "value": "scheme-4", "label": "Black" },
+      { "value": "scheme-5", "label": "Yellow" }
+    ], "default": "scheme-3" },
+    { "type": "text", "id": "badge", "label": "Badge", "default": "5X Pest Protection" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Safe Home. Pest-Free Life." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Powerful pest control solutions that actually work." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Now" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "PK Hero Banner" }]
+}
+{% endschema %}

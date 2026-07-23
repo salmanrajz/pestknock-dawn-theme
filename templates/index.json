@@ -1,0 +1,89 @@
+{
+  "sections": {
+    "pk_hero": {
+      "type": "pk-hero",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "badge": "5X Pest Protection",
+        "heading": "Safe Home. Pest-Free Life.",
+        "text": "Powerful pest control solutions that actually work. Eco-friendly, globally sourced, made for urban homes.",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "pk_features": {
+      "type": "pk-features",
+      "settings": { "color_scheme": "scheme-1" },
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "🌿", "title": "Eco-Friendly", "text": "Safer for humans, pets, and the planet." } },
+        "f2": { "type": "feature", "settings": { "icon": "🌍", "title": "Globally Sourced", "text": "Imported from leading international manufacturers." } },
+        "f3": { "type": "feature", "settings": { "icon": "🏙️", "title": "Urban Focused", "text": "Tailored for homes, offices, kitchens & hotels." } },
+        "f4": { "type": "feature", "settings": { "icon": "📚", "title": "Education & Support", "text": "We guide you for maximum effectiveness." } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"]
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Our Pest Control Solutions",
+        "heading_size": "h1",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "show_view_all": true,
+        "image_ratio": "square",
+        "show_rating": true,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "pk_about": {
+      "type": "pk-about",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "subtitle": "Welcome to PEST-KNOCK",
+        "heading": "Your Trusted Source for Eco-Friendly Urban Pest Control",
+        "text": "We supply effective, easy-to-use pest control products for every type of customer, and promote safer, chemical-conscious alternatives for households and businesses.",
+        "vision": "To become a trusted leader in eco-conscious urban pest control, delivering high-performance products that ensure both pest elimination and environmental responsibility.",
+        "mission": "To create awareness about responsible pest management and build lasting relationships through education, support, and transparency."
+      },
+      "blocks": {
+        "d1": { "type": "item", "settings": { "item": "Environmentally friendly — safer for humans, pets & the planet" } },
+        "d2": { "type": "item", "settings": { "item": "Globally sourced quality from leading manufacturers" } },
+        "d3": { "type": "item", "settings": { "item": "Focused on urban homes, offices, kitchens & hotels" } },
+        "d4": { "type": "item", "settings": { "item": "Education & support for maximum effectiveness" } }
+      },
+      "block_order": ["d1", "d2", "d3", "d4"]
+    },
+    "pk_faq": {
+      "type": "pk-faq",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "subtitle": "FAQ",
+        "heading": "Get Every Answer"
+      },
+      "blocks": {
+        "q1": { "type": "faq", "settings": { "question": "Are your products safe for pets and children?", "answer": "Yes. Our products are eco-conscious and formulated to be safer around pets and children when used as directed. Always follow label instructions." } },
+        "q2": { "type": "faq", "settings": { "question": "How long does delivery take?", "answer": "We deliver across Pakistan within 2–5 business days. Major cities are usually faster." } },
+        "q3": { "type": "faq", "settings": { "question": "What pests do your products target?", "answer": "Cockroaches, mosquitoes, bed bugs, ants, termites and more — each product is formulated for specific pests." } },
+        "q4": { "type": "faq", "settings": { "question": "Can I use these in a kitchen or food area?", "answer": "Yes. Our gels and sprays are designed for safe use in kitchens and food-prep areas when used as directed." } },
+        "q5": { "type": "faq", "settings": { "question": "Do you offer support on how to use the products?", "answer": "Absolutely — we provide usage guidance with every product and are available on WhatsApp for help." } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5"]
+    },
+    "pk_cta": {
+      "type": "pk-contact-cta",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "heading": "Ask Us Anything",
+        "text": "Have a question? We're here to help — chat with us on WhatsApp anytime.",
+        "button_label": "Chat on WhatsApp",
+        "whatsapp": "923001234567"
+      }
+    }
+  },
+  "order": ["pk_hero", "pk_features", "featured_collection", "pk_about", "pk_faq", "pk_cta"]
+}
